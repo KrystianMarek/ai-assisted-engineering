@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-assisted-engineering.local/schemas/evidence-envelope.schema.json",
+  "title": "Software Factory Evidence Envelope (ADR-0001)",
+  "type": "object",
+  "required": [
+    "identity",
+    "subject",
+    "policy",
+    "environment",
+    "executor",
+    "execution",
+    "measurements",
+    "artifacts",
+    "result",
+    "integrity"
+  ],
+  "properties": {
+    "identity": {
+      "type": "object",
+      "required": ["schema_version", "gate_id", "stage", "gate_type", "run_id"],
+      "properties": {
+        "schema_version": { "const": "1.0" },
+        "gate_id": { "type": "string", "minLength": 1 },
+        "stage": { "enum": ["pre-production", "deploy", "release", "post-release", "factory-extension"] },
+        "gate_type": { "type": "string", "minLength": 1 },
+        "run_id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "subject": {
+      "type": "object",
+      "required": ["intent_id", "git_revision", "template", "artifact_digests"],
+      "properties": {
+        "intent_id": { "type": "string", "minLength": 1 },
+        "git_revision": { "type": "string", "minLength": 1 },
+        "base_revision": { "type": "string" },
+        "template": { "type": "string", "minLength": 1 },
+        "artifact_digests": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "required": ["policy_version", "risk_tier", "disposition", "non_waivable"],
+      "properties": {
+        "policy_version": { "type": "string", "minLength": 1 },
+        "risk_tier": { "enum": ["R0", "R1", "R2", "R3"] },
+        "disposition": { "enum": ["required", "advisory", "not_applicable"] },
+        "rationale": { "type": "string" },
+        "thresholds": { "type": "object" },
+        "non_waivable": { "type": "boolean" },
+        "waiver_ref": { "type": ["string", "null"] }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": ["os", "arch", "tool_versions"],
+      "properties": {
+        "os": { "type": "string", "minLength": 1 },
+        "arch": { "type": "string", "minLength": 1 },
+        "tool_versions": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    },
+    "executor": {
+      "type": "object",
+      "required": ["identity", "isolated", "engine"],
+      "properties": {
+        "identity": { "type": "string", "minLength": 1 },
+        "isolated": { "type": "boolean" },
+        "engine": { "type": "string", "minLength": 1 }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "required": ["command", "started_at", "finished_at", "duration_ms", "retry_count", "attempts"],
+      "properties": {
+        "command": { "type": "array", "items": { "type": "string" } },
+        "started_at": { "type": "string", "minLength": 1 },
+        "finished_at": { "type": "string", "minLength": 1 },
+        "duration_ms": { "type": "number", "minimum": 0 },
+        "retry_count": { "type": "integer", "minimum": 0 },
+        "attempts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["attempt", "exit_code", "duration_ms", "status"],
+            "properties": {
+              "attempt": { "type": "integer", "minimum": 1 },
+              "exit_code": { "type": ["integer", "null"] },
+              "duration_ms": { "type": "number", "minimum": 0 },
+              "status": { "enum": ["pass", "fail", "blocked"] },
+              "summary": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "measurements": { "type": "object" },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "digest"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "path": { "type": "string" },
+          "digest": { "type": "string" }
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "required": ["status", "exit_code", "classification", "detail"],
+      "properties": {
+        "status": { "enum": ["pass", "fail", "blocked", "waived", "not_applicable"] },
+        "exit_code": { "enum": [0, 1, 2] },
+        "classification": { "type": "string", "minLength": 1 },
+        "detail": { "type": "string" }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "required": ["redacted", "redaction_count", "envelope_sha256"],
+      "properties": {
+        "redacted": { "type": "boolean" },
+        "redaction_count": { "type": "integer", "minimum": 0 },
+        "envelope_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      }
+    }
+  }
+}

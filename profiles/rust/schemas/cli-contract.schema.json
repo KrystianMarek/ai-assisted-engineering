@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "{{PROJECT_NAME}} CLI Output Contract",
+  "type": "object",
+  "required": ["project", "status", "count", "total"],
+  "properties": {
+    "project": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["ok", "error"] },
+    "count": { "type": "integer", "minimum": 1 },
+    "total": { "type": "integer", "minimum": 0 }
+  },
+  "additionalProperties": false
+}

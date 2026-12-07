@@ -18,7 +18,7 @@ Included:
 3. **Python pilot profile & release composer (`profiles/python/`, `scripts/assemble.py`):**
    - Clean, renameable Python starter with `mise.toml`, `pyproject.toml`, `gate.toml`, `THREAT_MODEL.md`, `AGENTS.engineering.md`, `ci/Containerfile`, and `ci/verify-isolated.sh`.
    - `scripts/assemble.py` composes pinned `ai-assisted-development` base + selected profile + `.template-manifest.json` (SHA-256 hashes per rendered file) and supports `render`, `diff`, and `upgrade` (preserving locally modified files without `--force`).
-4. **"Not-a-demo" release gate (`tests/test_release_gate.py` / `scripts/release_gate.py`):**
+4. **"Not-a-demo" release gate (`scripts/release_gate.py`):**
    - Render outside both source repos into `/tmp`, rename the app, replace sample logic/CLI, install the built `factory-gate` wheel into a clean venv, verify `factory-gate verify --tier R1` (envelopes bound to new repo's git SHA), `factory-gate probe`, ephemeral container CI, and safe upgrade preserving local edits.
 5. **Polyglot expansion (`profiles/{go,rust,ts}/`):**
    - Add Go, Rust, and JS/TS profiles on the same generalized contract and pass the release gate for all 4 languages.
@@ -31,16 +31,16 @@ Excluded:
 ## Tasks
 
 - [x] Bootstrap `ai-assisted-engineering` from pinned `ai-assisted-development` (`5819e3c`) and pin `base.lock.json`
-- [ ] Generalize `factory-gate` into an installable wheel under `engine/factory-gate/` (`eng-baseline-gate`)
-- [ ] Build `profiles/python/` and `scripts/assemble.py` with `.template-manifest.json` hash-tracked safe upgrades (`eng-baseline-python`)
-- [ ] Execute and pass the "not-a-demo" release gate outside both source repos (`eng-baseline-release-gate`)
-- [ ] Add `profiles/go/`, `profiles/rust/`, and `profiles/ts/` and verify all 4 languages (`eng-baseline-polyglot`)
+- [x] Generalize `factory-gate` into an installable wheel under `engine/factory-gate/` (`eng-baseline-gate`)
+- [x] Build `profiles/python/` and `scripts/assemble.py` with `.template-manifest.json` hash-tracked safe upgrades (`eng-baseline-python`)
+- [x] Execute and pass the "not-a-demo" release gate outside both source repos (`eng-baseline-release-gate`)
+- [x] Add `profiles/go/`, `profiles/rust/`, and `profiles/ts/` and verify all 4 languages (`eng-baseline-polyglot`)
 
 ## Milestones
 
-1. **M1 (Engine):** `factory-gate` wheel builds cleanly, passes `mypy --strict`, `ruff`, and unit tests.
-2. **M2 (Python Pilot + Release Gate):** Renamed non-demo Python project passes `factory-gate verify`, `probe`, Docker container CI, and safe upgrade outside both source repos.
-3. **M3 (Polyglot Complete):** Go, Rust, and JS/TS profiles pass the same end-to-end verification.
+1. **M1 (Engine):** `factory-gate` wheel builds cleanly, passes `mypy --strict`, `ruff`, and unit tests. *(Complete)*
+2. **M2 (Python Pilot + Release Gate):** Renamed non-demo Python project passes `factory-gate verify`, `probe`, Docker container CI, and safe upgrade outside both source repos. *(Complete)*
+3. **M3 (Polyglot Complete):** Go, Rust, and JS/TS profiles pass the same end-to-end verification. *(Complete)*
 
 ## Dependencies
 

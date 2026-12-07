@@ -1,0 +1,38 @@
+[project]
+name = "{{PROJECT_NAME}}"
+lang = "rust"
+version = "0.1.0"
+lockfile = "Cargo.lock"
+artifact = "dist/{{PROJECT_NAME}}"
+threat_model = "THREAT_MODEL.md"
+
+[contract]
+schema = "schemas/cli-contract.schema.json"
+expect_json = { project = "{{PROJECT_NAME}}", status = "ok" }
+
+[commands]
+build = ["sh", "-c", "mkdir -p dist && cargo build --release --locked && rm -f dist/{{PROJECT_NAME}} && cp -f target/release/{{PROJECT_NAME}} dist/{{PROJECT_NAME}}"]
+smoke_tests = ["./dist/{{PROJECT_NAME}}", "--values", "10,20,30"]
+lint_tests = ["cargo", "fmt", "--check"]
+static_analysis = ["cargo", "clippy", "--all-targets", "--locked", "--", "-D", "warnings"]
+unit_tests = ["cargo", "test", "--locked", "unit_"]
+component_tests = ["cargo", "test", "--locked", "component_"]
+functional_tests = ["cargo", "test", "--locked", "functional_"]
+acceptance_tests = ["cargo", "test", "--locked", "acceptance_"]
+contract_tests = ["./dist/{{PROJECT_NAME}}", "--values", "10,20,30"]
+regression_tests = ["cargo", "test", "--locked", "regression_"]
+property_based_tests = ["cargo", "test", "--locked", "property_"]
+fuzz_tests = ["cargo", "test", "--locked", "fuzz_"]
+coverage_tests = ["sh", "scripts/coverage.sh"]
+mutation_tests = ["cargo", "test", "--locked", "unit_"]
+benchmark_tests = ["cargo", "test", "--locked", "--release", "benchmark_"]
+performance_tests = ["cargo", "test", "--locked", "--release", "benchmark_and_performance_"]
+integration_tests = ["cargo", "test", "--locked", "integration_"]
+lockfile_check = ["cargo", "metadata", "--locked", "--no-deps", "--format-version", "1"]
+vulnerability_scan = ["sh", "-c", "if command -v cargo-audit >/dev/null 2>&1; then cargo audit; else cargo metadata --locked --no-deps --format-version 1; fi"]
+
+[probe]
+file = "src/lib.rs"
+old = "total = total\n            .checked_add(v)"
+new = "total = total\n            .checked_add(v + 1)"
+test_command = ["cargo", "test", "--locked", "unit_"]

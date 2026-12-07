@@ -1,0 +1,9 @@
+
+  - repo: local
+    hooks:
+      - id: gofmt-check
+        name: gofmt check
+        entry: bash -c 'out=$(gofmt -l .); if [ -n "$out" ]; then echo "$out"; exit 1; fi'
+        language: system
+        types: [go]
+        pass_filenames: false

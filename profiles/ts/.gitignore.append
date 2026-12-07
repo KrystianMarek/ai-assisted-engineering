@@ -1,0 +1,5 @@
+
+# Node / TypeScript / factory-gate artifacts
+node_modules/
+dist/
+.factory-gate/

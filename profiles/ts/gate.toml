@@ -1,0 +1,38 @@
+[project]
+name = "{{PROJECT_NAME}}"
+lang = "ts"
+version = "0.1.0"
+lockfile = "package-lock.json"
+artifact = "dist/src/cli.js"
+threat_model = "THREAT_MODEL.md"
+
+[contract]
+schema = "schemas/cli-contract.schema.json"
+expect_json = { project = "{{PROJECT_NAME}}", status = "ok" }
+
+[commands]
+build = ["npm", "run", "build"]
+smoke_tests = ["node", "dist/src/cli.js", "--values", "10,20,30"]
+lint_tests = ["npm", "run", "lint"]
+static_analysis = ["npm", "run", "typecheck"]
+unit_tests = ["node", "--test", "--test-name-pattern=^unit:", "dist/tests/suite.test.js"]
+component_tests = ["node", "--test", "--test-name-pattern=^component:", "dist/tests/suite.test.js"]
+functional_tests = ["node", "--test", "--test-name-pattern=^functional:", "dist/tests/suite.test.js"]
+acceptance_tests = ["node", "--test", "--test-name-pattern=^acceptance:", "dist/tests/suite.test.js"]
+contract_tests = ["node", "dist/src/cli.js", "--values", "10,20,30"]
+regression_tests = ["node", "--test", "--test-name-pattern=^regression:", "dist/tests/suite.test.js"]
+property_based_tests = ["node", "--test", "--test-name-pattern=^property:", "dist/tests/suite.test.js"]
+fuzz_tests = ["node", "--test", "--test-name-pattern=^fuzz:", "dist/tests/suite.test.js"]
+coverage_tests = ["npm", "run", "test:coverage"]
+mutation_tests = ["node", "--test", "--test-name-pattern=^(unit|property):", "dist/tests/suite.test.js"]
+benchmark_tests = ["node", "--test", "--test-name-pattern=^benchmark:", "dist/tests/suite.test.js"]
+performance_tests = ["node", "--test", "--test-name-pattern=^benchmark:", "dist/tests/suite.test.js"]
+integration_tests = ["node", "--test", "--test-name-pattern=^integration:", "dist/tests/suite.test.js"]
+lockfile_check = ["sh", "-c", "test -f package-lock.json && node -e 'JSON.parse(require(\"fs\").readFileSync(\"package-lock.json\",\"utf8\"))'"]
+vulnerability_scan = ["npm", "audit", "--audit-level=high"]
+
+[probe]
+file = "src/core.ts"
+old = "total += v;"
+new = "total += v + 1;"
+test_command = ["sh", "-c", "npm run build && npm test"]

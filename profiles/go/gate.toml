@@ -1,0 +1,38 @@
+[project]
+name = "{{PROJECT_NAME}}"
+lang = "go"
+version = "0.1.0"
+lockfile = "go.sum"
+artifact = "dist/{{PROJECT_NAME}}"
+threat_model = "THREAT_MODEL.md"
+
+[contract]
+schema = "schemas/cli-contract.schema.json"
+expect_json = { project = "{{PROJECT_NAME}}", status = "ok" }
+
+[commands]
+build = ["sh", "-c", "mkdir -p dist && CGO_ENABLED=0 go build -mod=readonly -trimpath -ldflags='-s -w' -o dist/{{PROJECT_NAME}} ./cmd/{{PROJECT_NAME}}"]
+smoke_tests = ["./dist/{{PROJECT_NAME}}", "--values", "10,20,30"]
+lint_tests = ["sh", "-c", "test -z \"$(gofmt -l .)\" && golangci-lint run ./..."]
+static_analysis = ["go", "vet", "./..."]
+unit_tests = ["go", "test", "-race", "-run", "^TestUnit_", "./..."]
+component_tests = ["go", "test", "-race", "-run", "^TestComponent_", "./..."]
+functional_tests = ["go", "test", "-race", "-run", "^TestFunctional_", "./..."]
+acceptance_tests = ["go", "test", "-race", "-run", "^TestAcceptance_", "./..."]
+contract_tests = ["./dist/{{PROJECT_NAME}}", "--values", "10,20,30"]
+regression_tests = ["go", "test", "-race", "-run", "^TestRegression_", "./..."]
+property_based_tests = ["go", "test", "-race", "-run", "^TestProperty_", "./..."]
+fuzz_tests = ["go", "test", "-run=^$", "-fuzz=FuzzParseAndSummarize", "-fuzztime=1s", "./internal/core"]
+coverage_tests = ["sh", "-c", "go test -race -coverprofile=cover.out ./internal/core && go tool cover -func=cover.out"]
+mutation_tests = ["go", "test", "-race", "-run", "^Test(Unit|Property)_", "./..."]
+benchmark_tests = ["go", "test", "-run=^$", "-bench=BenchmarkSummarize", "-benchtime=100ms", "./internal/core"]
+performance_tests = ["go", "test", "-run", "^TestPerformance_", "./..."]
+integration_tests = ["go", "test", "-race", "-run", "^TestIntegration_", "./..."]
+lockfile_check = ["go", "list", "-m", "-mod=readonly", "all"]
+vulnerability_scan = ["sh", "-c", "if command -v govulncheck >/dev/null 2>&1; then govulncheck ./...; else go list -m -mod=readonly all; fi"]
+
+[probe]
+file = "internal/core/core.go"
+old = "total += v"
+new = "total += v + 1"
+test_command = ["go", "test", "-run", "^TestUnit_", "./internal/core"]

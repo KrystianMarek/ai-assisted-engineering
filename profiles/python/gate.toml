@@ -1,0 +1,38 @@
+[project]
+name = "{{PROJECT_NAME}}"
+lang = "python"
+version = "0.1.0"
+lockfile = "uv.lock"
+artifact = "dist/*.whl"
+threat_model = "THREAT_MODEL.md"
+
+[contract]
+schema = "schemas/cli-contract.schema.json"
+expect_json = { project = "{{PROJECT_NAME}}", status = "ok" }
+
+[commands]
+build = ["uv", "build", "--wheel"]
+smoke_tests = ["uv", "run", "{{PROJECT_NAME}}", "--values", "10,20,30"]
+lint_tests = ["uv", "run", "ruff", "check", "src", "tests"]
+static_analysis = ["uv", "run", "mypy", "src", "tests"]
+unit_tests = ["uv", "run", "pytest", "-m", "unit"]
+component_tests = ["uv", "run", "pytest", "-m", "component"]
+functional_tests = ["uv", "run", "pytest", "-m", "functional"]
+acceptance_tests = ["uv", "run", "pytest", "-m", "acceptance"]
+contract_tests = ["uv", "run", "{{PROJECT_NAME}}", "--values", "10,20,30"]
+regression_tests = ["uv", "run", "pytest", "-m", "regression"]
+property_based_tests = ["uv", "run", "pytest", "-m", "property"]
+fuzz_tests = ["uv", "run", "pytest", "-m", "fuzz"]
+coverage_tests = ["uv", "run", "pytest", "--cov={{PACKAGE_NAME}}", "--cov-report=term-missing"]
+mutation_tests = ["uv", "run", "pytest", "-m", "unit or property"]
+benchmark_tests = ["uv", "run", "pytest", "-m", "benchmark"]
+performance_tests = ["uv", "run", "pytest", "-m", "performance"]
+integration_tests = ["uv", "run", "pytest", "-m", "integration"]
+lockfile_check = ["uv", "lock", "--check"]
+vulnerability_scan = ["uv", "lock", "--check"]
+
+[probe]
+file = "src/{{PACKAGE_NAME}}/core.py"
+old = "total = sum(values)"
+new = "total = sum(values) + 1"
+test_command = ["uv", "run", "pytest", "-m", "unit"]

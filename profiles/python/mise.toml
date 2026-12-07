@@ -1,0 +1,31 @@
+[tools]
+python = "3.13"
+uv = "latest"
+
+[tasks.sync]
+description = "Install locked Python dependencies via uv"
+run = "uv sync --group dev"
+
+[tasks.build]
+description = "Build Python wheel artifact"
+run = "uv build --wheel"
+
+[tasks.lint]
+description = "Run strict ruff linter"
+run = "uv run ruff check src tests"
+
+[tasks.typecheck]
+description = "Run mypy --strict type checker"
+run = "uv run mypy src tests"
+
+[tasks.test]
+description = "Run pytest test suite"
+run = "uv run pytest"
+
+[tasks.verify]
+description = "Run factory-gate R1 verification"
+run = "factory-gate verify --project-root . --tier R1 --intent local-dev"
+
+[tasks.probe]
+description = "Run isolated falsifiability probe"
+run = "factory-gate probe --project-root ."

@@ -1,0 +1,23 @@
+[tools]
+go = "1.24"
+golangci-lint = "latest"
+
+[tasks.build]
+description = "Build static Go binary"
+run = "mkdir -p dist && CGO_ENABLED=0 go build -mod=readonly -trimpath -ldflags='-s -w' -o dist/{{PROJECT_NAME}} ./cmd/{{PROJECT_NAME}}"
+
+[tasks.lint]
+description = "Run gofmt and golangci-lint"
+run = "test -z \"$(gofmt -l .)\" && golangci-lint run ./..."
+
+[tasks.test]
+description = "Run Go test suite with race detector"
+run = "go test -race ./..."
+
+[tasks.verify]
+description = "Run factory-gate R1 verification"
+run = "factory-gate verify --project-root . --tier R1 --intent local-dev"
+
+[tasks.probe]
+description = "Run isolated falsifiability probe"
+run = "factory-gate probe --project-root ."

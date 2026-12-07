@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-assisted-engineering.local/schemas/policy-decision-record.schema.json",
+  "title": "Software Factory Policy Decision Record & falsify Verdict",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "accepted",
+    "exit_code",
+    "status",
+    "candidate",
+    "intent_and_risk",
+    "catalog_accounting",
+    "applicability",
+    "evidence",
+    "rejected_checks",
+    "blocked_checks",
+    "exceptions",
+    "exposure",
+    "stop_and_recovery",
+    "learning"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "accepted": { "type": "boolean" },
+    "exit_code": { "enum": [0, 1, 2] },
+    "status": { "enum": ["pass", "fail", "blocked"] },
+    "candidate": {
+      "type": "object",
+      "required": ["git_revision", "templates", "artifact_digests"],
+      "properties": {
+        "git_revision": { "type": "string", "minLength": 1 },
+        "templates": { "type": "array", "items": { "type": "string" } },
+        "artifact_digests": { "type": "object" }
+      }
+    },
+    "intent_and_risk": {
+      "type": "object",
+      "required": ["intent_id", "risk_tier", "policy_version"],
+      "properties": {
+        "intent_id": { "type": "string", "minLength": 1 },
+        "risk_tier": { "enum": ["R0", "R1", "R2", "R3"] },
+        "policy_version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "catalog_accounting": {
+      "type": "object",
+      "required": ["total_entries", "poteto_diagram_entries", "factory_extensions", "required_count", "advisory_count", "not_applicable_count"],
+      "properties": {
+        "total_entries": { "const": 56 },
+        "poteto_diagram_entries": { "const": 42 },
+        "factory_extensions": { "const": 14 },
+        "required_count": { "type": "integer", "minimum": 0 },
+        "advisory_count": { "type": "integer", "minimum": 0 },
+        "not_applicable_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "applicability": {
+      "type": "array",
+      "minItems": 56,
+      "items": {
+        "type": "object",
+        "required": ["gate_id", "stage", "source", "disposition", "rationale"],
+        "properties": {
+          "gate_id": { "type": "string", "minLength": 1 },
+          "stage": { "enum": ["pre-production", "deploy", "release", "post-release", "factory-extension"] },
+          "source": { "enum": ["poteto-diagram", "factory-extension"] },
+          "disposition": { "enum": ["required", "advisory", "not_applicable"] },
+          "rationale": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "evidence": { "type": "array" },
+    "rejected_checks": { "type": "array", "items": { "type": "string" } },
+    "blocked_checks": { "type": "array", "items": { "type": "string" } },
+    "exceptions": { "type": "array" },
+    "exposure": { "type": "object" },
+    "stop_and_recovery": { "type": "object" },
+    "learning": { "type": "object" }
+  }
+}

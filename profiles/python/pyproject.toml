@@ -1,0 +1,78 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "{{PROJECT_NAME}}"
+version = "0.1.0"
+description = "{{PROJECT_NAME}} — AI-assisted engineering Python project"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.120.0",
+    "mypy>=1.14.0",
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.9.0",
+]
+
+[project.scripts]
+{{PROJECT_NAME}} = "{{PACKAGE_NAME}}.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/{{PACKAGE_NAME}}"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "ANN",
+    "B",
+    "C4",
+    "E",
+    "F",
+    "I",
+    "PERF",
+    "PIE",
+    "PLR",
+    "PLW",
+    "PT",
+    "RET",
+    "RUF",
+    "S",
+    "SIM",
+    "TC",
+    "TRY",
+    "UP",
+]
+ignore = ["S404", "S603", "TRY003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+warn_unreachable = true
+disallow_any_explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "unit: fast unit tests",
+    "component: component-level tests",
+    "functional: end-to-end functional behavior tests",
+    "acceptance: acceptance criteria verification",
+    "contract: CLI/API contract checks",
+    "regression: regression guards",
+    "property: Hypothesis property-based tests",
+    "fuzz: malformed input fuzz tests",
+    "benchmark: micro-benchmark checks",
+    "performance: latency budget checks",
+    "integration: cross-module integration tests",
+]

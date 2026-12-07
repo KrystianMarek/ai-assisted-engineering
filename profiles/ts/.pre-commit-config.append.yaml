@@ -1,0 +1,9 @@
+
+  - repo: local
+    hooks:
+      - id: biome-check
+        name: biome check
+        entry: npm run lint
+        language: system
+        types_or: [ts, javascript, json]
+        pass_filenames: false

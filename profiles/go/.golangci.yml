@@ -1,0 +1,20 @@
+version: "2"
+
+linters:
+  enable:
+    - errcheck
+    - govet
+    - gosec
+    - ineffassign
+    - staticcheck
+    - unused
+
+  settings:
+    gosec:
+      excludes:
+        - G204
+        - G404
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
