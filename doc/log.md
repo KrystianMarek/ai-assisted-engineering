@@ -13,6 +13,13 @@ Timeline: `grep "^## \[" doc/log.md | head`.
 
 ---
 
+## [2026-12-07] progress | Verified 4-language Docker R2 CI, shipped release automation, and cut v0.1.0
+
+Completed `eng-release` (`eng-release-docker-r2`, `eng-release-workflow`, `eng-release-upgrade-drill`; see [2026-12-07-v010-release-and-polyglot-r2.md](plans/2026-12-07-v010-release-and-polyglot-r2.md)):
+
+- Extended `scripts/release_gate.py --all-profiles` to run `./ci/verify-isolated.sh R2` inside ephemeral non-root containers for Go, Rust, and TypeScript in addition to Python; all 4 passed `30/30` envelopes with `isolated_executor: true` and exact `git_revision` binding.
+- Added `scripts/build_release.py`, `.forgejo/workflows/ci-release.yml`, and `tests/test_release.py` (including an end-to-end `v0.1.0 -> v0.1.1` tarball upgrade drill) and published `v0.1.0` with wheel, 4 starter tarballs, `release-manifest.json`, and `SHA256SUMS`.
+
 ## [2026-12-07] progress | Completed 4-language engineering baseline and passed live release gate
 
 Completed `eng-baseline-gate`, `eng-baseline-python`, `eng-baseline-release-gate`, and `eng-baseline-polyglot`:

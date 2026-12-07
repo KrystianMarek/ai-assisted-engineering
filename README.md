@@ -75,12 +75,15 @@ uv run python -m scripts.assemble diff --target /path/to/my-service
 uv run python -m scripts.assemble upgrade --target /path/to/my-service
 ```
 
-### 5. Run the live 4-language release gate
+### 5. Run the live 4-language release gate & build release artifacts
 
 ```bash
-# Verifies custom Python domain (R1, fail-closed host R2, probe, Docker R2 CI, safe upgrade)
-# plus rendered Go, Rust, and TypeScript starters (R1 + probe) outside this repository
+# Verifies custom Python domain + rendered Go, Rust, and TypeScript starters
+# (R1, falsification probe, and ephemeral non-root Docker R2 CI) outside this repository
 uv run python -m scripts.release_gate --all-profiles
+
+# Build wheel, 4 starter .tar.gz bundles, release-manifest.json, and SHA256SUMS
+uv run python -m scripts.build_release --version v0.1.0 --output-dir dist/release/v0.1.0
 ```
 
 ## Documentation

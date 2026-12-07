@@ -13,7 +13,8 @@ This directory contains implementation plans, feature roadmaps, and design docum
 
 | Plan | Description | Status | Date |
 |------|-------------|--------|------|
-| [Engineering baseline rollout](2026-12-07-engineering-baseline-rollout.md) | Generalized `factory-gate`, Python pilot, release gate, and Go/Rust/TS profiles | Active | 2026-12-07 |
+| [Engineering baseline rollout](2026-12-07-engineering-baseline-rollout.md) | Generalized `factory-gate`, Python pilot, release gate, and Go/Rust/TS profiles | Complete | 2026-12-07 |
+| [v0.1.0 release & polyglot R2](2026-12-07-v010-release-and-polyglot-r2.md) | Docker `R2` across Go/Rust/TS, release workflow, `v0.1.0` artifacts, upgrade drill | Complete | 2026-12-07 |
 
 Status vocabulary: `Planning` → `Approved` → `Active` → `Complete` / `Superseded` / `Parked` / `Disabled`.
 

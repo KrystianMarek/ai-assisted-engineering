@@ -367,6 +367,8 @@ def _verify_rendered_profile(
     tmp_root: Path,
     gate_bin: str,
     git_bin: str,
+    wheel_path: Path,
+    skip_docker: bool,
 ) -> dict[str, object]:
     proj_dir = tmp_root / project_name
     render_starter(profile=profile, target_dir=proj_dir, project_name=project_name)
@@ -423,11 +425,16 @@ def _verify_rendered_profile(
     probe_data = json.loads(probe_proc.stdout)
     _assert(probe_data["accepted"] is True, f"{profile} probe must be accepted")
 
+    container_r2 = _verify_container_ci(
+        proj_dir, wheel_path, project_sha, skip_docker=skip_docker
+    )
+
     return {
         "project": project_name,
         "git_revision": project_sha,
         "r1_envelopes": len(pdr["evidence"]),
         "probe_accepted": probe_data["accepted"],
+        "container_r2": container_r2,
     }
 
 
@@ -549,6 +556,8 @@ def run_python_release_gate(
                     tmp_root=tmp_root,
                     gate_bin=gate_bin,
                     git_bin=git_bin,
+                    wheel_path=wheel_path,
+                    skip_docker=skip_docker,
                 )
                 for profile in ("go", "rust", "ts")
             }
