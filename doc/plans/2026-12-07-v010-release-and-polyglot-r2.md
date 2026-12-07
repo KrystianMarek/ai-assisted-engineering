@@ -14,7 +14,7 @@ Included:
 2. **Release automation & `v0.1.0` (`eng-release-workflow`):**
    - Add `scripts/build_release.py` (strict `mypy` + `ruff`) that builds the `factory-gate` wheel, assembles all 4 starter `.tar.gz` bundles with a specified release tag, and generates `SHA256SUMS`.
    - Add Forgejo Actions CI & release workflow (`.forgejo/workflows/ci-release.yml`) for PR/push validation and tagged release artifact publication.
-   - Cut and publish `v0.1.0` on `internal/ai-assisted-engineering` with attached verified artifacts.
+   - Cut and publish `v0.1.0` on `ai-assisted-engineering` with attached verified artifacts.
 3. **Cross-release upgrade drill (`eng-release-upgrade-drill`):**
    - Add an automated cross-revision upgrade test (and execute live against rendered starters) proving `UPGRADE_SAFE` updates apply cleanly across upstream template changes while `LOCALLY_MODIFIED` template files and project scaffolds are preserved untouched.
 
@@ -37,7 +37,7 @@ Excluded:
 ## Dependencies
 
 - Docker daemon available for container image builds (`python:3.13-slim`, `golang:1.24-bookworm`, `rust:1.86-slim-bookworm`, `node:22-slim`).
-- `fj` CLI authenticated against `internal/ai-assisted-engineering`.
+- Release CLI authenticated against `ai-assisted-engineering`.
 
 ## Success Criteria
 

@@ -6,8 +6,16 @@ build-backend = "hatchling.build"
 name = "ai-assisted-engineering-tools"
 version = "0.1.0"
 description = "Release-time template composer, safe upgrader, and release-gate harness for ai-assisted-engineering"
+readme = "README.md"
+license = "Apache-2.0"
+authors = [{ name = "Krystian Marek" }]
 requires-python = ">=3.11"
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/KrystianMarek/ai-assisted-engineering"
+Repository = "https://github.com/KrystianMarek/ai-assisted-engineering"
+Issues = "https://github.com/KrystianMarek/ai-assisted-engineering/issues"
 
 [dependency-groups]
 dev = [

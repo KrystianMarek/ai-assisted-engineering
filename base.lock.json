@@ -1,7 +1,6 @@
 {
-  "repository": "git@github.com:KrystianMarek/ai-assisted-development.git",
-  "local_fallback": "/Users/krystian/Development/ai-assisted-development",
-  "commit": "5819e3cb53ea62346553463f706e286f7952c4dd",
+  "repository": "https://github.com/KrystianMarek/ai-assisted-development.git",
+  "commit": "bae767e0d436781b2e54b2067a51c4c8c3d705ee",
   "pinned_at": "2026-12-07",
   "export_command": "./adopt.sh --ref <commit> --render-only --target <dir>"
 }

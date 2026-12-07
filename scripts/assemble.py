@@ -29,6 +29,7 @@ if TYPE_CHECKING:
 
 REPO_ROOT: Final[Path] = Path(__file__).resolve().parents[1]
 BASE_LOCK_FILE: Final[Path] = REPO_ROOT / "base.lock.json"
+BASE_REPO_ENV_VAR: Final[str] = "AI_ASSISTED_DEV_REPO"
 PROFILES_DIR: Final[Path] = REPO_ROOT / "profiles"
 SHARED_PROFILE_NAME: Final[str] = "_shared"
 MANIFEST_FILENAME: Final[str] = ".template-manifest.json"
@@ -100,7 +101,6 @@ class DiffStatus(StrEnum):
 
 class BaseLock(TypedDict):
     repository: str
-    local_fallback: str
     commit: str
     pinned_at: str
     export_command: str
@@ -173,7 +173,6 @@ def load_base_lock(lock_path: Path = BASE_LOCK_FILE) -> BaseLock:
         raise TypeError(f"{lock_path} must be a JSON object")
     return BaseLock(
         repository=str(raw["repository"]),
-        local_fallback=str(raw.get("local_fallback", "")),
         commit=str(raw["commit"]),
         pinned_at=str(raw.get("pinned_at", "")),
         export_command=str(raw.get("export_command", "")),
@@ -235,9 +234,15 @@ def _export_pinned_base(
         _run_base_export(adopt_script, base_lock["commit"], staging_dir)
         return
 
-    fallback = Path(base_lock["local_fallback"])
-    if base_lock["local_fallback"] and (fallback / "adopt.sh").is_file():
-        _run_base_export(fallback / "adopt.sh", base_lock["commit"], staging_dir)
+    env_override = os.environ.get(BASE_REPO_ENV_VAR, "").strip()
+    if env_override:
+        env_repo = Path(env_override).expanduser().resolve()
+        adopt_script = env_repo / "adopt.sh"
+        if not adopt_script.is_file():
+            raise FileNotFoundError(
+                f"adopt.sh not found in {BASE_REPO_ENV_VAR}: {env_repo}"
+            )
+        _run_base_export(adopt_script, base_lock["commit"], staging_dir)
         return
 
     git_bin = shutil.which("git")

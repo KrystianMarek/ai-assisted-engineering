@@ -4,7 +4,7 @@ AI-led software engineering baseline template composed at **release time** on to
 
 ## What This Repository Provides
 
-- **Pinned governance & documentation base (`base.lock.json`):** Composes the exact allowlisted LLM Wiki, `AGENTS.md` / `CLAUDE.md`, `bd`, and `pre-commit` foundation from a pinned commit of `ai-assisted-development`.
+- **Pinned governance & documentation base (`base.lock.json`):** Composes the exact allowlisted LLM Wiki, `AGENTS.md` / `CLAUDE.md`, `bd`, and `pre-commit` foundation from a pinned commit of `ai-assisted-development` over public HTTPS (or a local checkout via `--base-repo` / `AI_ASSISTED_DEV_REPO`).
 - **Installable `factory-gate` CLI (`engine/factory-gate/`):** Policy-as-code verification engine (`policy.toml` + JSON Schema Evidence Envelopes + `0/1/2` Policy Decision Record + isolated `falsify-probe`) that operates on any standalone project via `--project-root` with packaged schemas and default policy inside the wheel.
 - **Language profiles (`profiles/{python,go,rust,ts}/`):** Clean, renameable engineering starters wired with `mise`, strict linters/typecheckers, `gate.toml`, `THREAT_MODEL.md`, `AGENTS.engineering.md`, and zero-bind-mount ephemeral container CI.
 - **Release-time composer & safe upgrader (`scripts/assemble.py`):** Renders self-contained project starters (and optional `.tar.gz` release archives) and records per-file SHA-256 hashes in `.template-manifest.json` so downstream upgrades preserve local edits without `--force`.
@@ -35,15 +35,20 @@ uv run python -m scripts.assemble render \
   --project-name my-service \
   --target /path/to/my-service \
   --package-tarball dist/my-service-starter.tar.gz
+
+# Optional: point at a local clone of ai-assisted-development for offline rendering
+AI_ASSISTED_DEV_REPO=/path/to/ai-assisted-development \
+  uv run python -m scripts.assemble render --profile python --project-name my-service --target /path/to/my-service
 ```
 
-### 2. Build and install `factory-gate`
+### 2. Install or build `factory-gate`
 
 ```bash
-# Build the standalone wheel (engine/factory-gate/dist/factory_gate-*.whl)
-(cd engine/factory-gate && uv build --wheel)
+# Option A: install directly from a GitHub Release wheel
+uv tool install https://github.com/KrystianMarek/ai-assisted-engineering/releases/download/v0.1.0/factory_gate-0.2.0-py3-none-any.whl
 
-# Install into a project environment or standalone uv tool environment
+# Option B: build the standalone wheel from source (engine/factory-gate/dist/factory_gate-*.whl)
+(cd engine/factory-gate && uv build --wheel)
 uv tool install engine/factory-gate/dist/factory_gate-*.whl
 ```
 
@@ -54,6 +59,8 @@ cd /path/to/my-service
 
 # Initialize git, pre-commit hooks, and bd tracking (safe to re-run)
 ./bootstrap.sh
+
+# Seed dependencies once (Python: uv sync --group dev | TypeScript: npm install | Go & Rust: pre-seeded)
 
 # Local pre-PR verification (Risk Tier R1)
 factory-gate verify --project-root . --tier R1 --intent <ticket-id>

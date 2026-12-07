@@ -2,7 +2,7 @@
 
 ## Objective
 
-Build `internal/ai-assisted-engineering` as a release-time-composed software engineering baseline layered on a pinned commit of `ai-assisted-development`, delivering an installable `factory-gate` CLI wheel, hash-tracked safe upgrades, and self-contained starters for Python (pilot) followed by Go, Rust, and JS/TS.
+Build `ai-assisted-engineering` as a release-time-composed software engineering baseline layered on a pinned commit of `ai-assisted-development`, delivering an installable `factory-gate` CLI wheel, hash-tracked safe upgrades, and self-contained starters for Python (pilot) followed by Go, Rust, and JS/TS.
 
 ## Scope
 

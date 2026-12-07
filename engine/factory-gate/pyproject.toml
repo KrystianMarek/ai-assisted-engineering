@@ -6,10 +6,17 @@ build-backend = "hatchling.build"
 name = "factory-gate"
 version = "0.2.0"
 description = "Installable risk-tiered AI-engineering verification, Policy Decision Record, and falsifiability engine"
+license = "Apache-2.0"
+authors = [{ name = "Krystian Marek" }]
 requires-python = ">=3.11"
 dependencies = [
     "jsonschema>=4.23.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/KrystianMarek/ai-assisted-engineering"
+Repository = "https://github.com/KrystianMarek/ai-assisted-engineering"
+Issues = "https://github.com/KrystianMarek/ai-assisted-engineering/issues"
 
 [dependency-groups]
 dev = [

@@ -13,6 +13,11 @@ Timeline: `grep "^## \[" doc/log.md | head`.
 
 ---
 
+## [2026-12-07] progress | Prepared repository for public GitHub release
+
+- Switched `base.lock.json` to public HTTPS (`https://github.com/KrystianMarek/ai-assisted-development.git`), bumped pinned base commit to `bae767e`, and replaced `local_fallback` with explicit `--base-repo` / `AI_ASSISTED_DEV_REPO` overrides.
+- Added `.github/workflows/ci-release.yml` (4-language toolchain setup, live release gate, and GitHub Release publication on `v*` tags), Apache-2.0 / repository URL metadata in both `pyproject.toml` files, and GitHub Release install instructions in `README.md`.
+
 ## [2026-12-07] progress | Verified 4-language Docker R2 CI, shipped release automation, and cut v0.1.0
 
 Completed `eng-release` (`eng-release-docker-r2`, `eng-release-workflow`, `eng-release-upgrade-drill`; see [2026-12-07-v010-release-and-polyglot-r2.md](plans/2026-12-07-v010-release-and-polyglot-r2.md)):
@@ -30,4 +35,4 @@ Completed `eng-baseline-gate`, `eng-baseline-python`, `eng-baseline-release-gate
 
 ## [2026-12-07] progress | Bootstrapped ai-assisted-engineering from pinned ai-assisted-development base
 
-Initialized `internal/ai-assisted-engineering` from `ai-assisted-development` commit `5819e3cb53ea62346553463f706e286f7952c4dd` via `adopt.sh --ref`, pinned `base.lock.json`, wired `pre-commit` + `bd` Dolt sync, and filed rollout plan [2026-12-07-engineering-baseline-rollout.md](plans/2026-12-07-engineering-baseline-rollout.md).
+Initialized `ai-assisted-engineering` from `ai-assisted-development` commit `5819e3cb53ea62346553463f706e286f7952c4dd` via `adopt.sh --ref`, pinned `base.lock.json`, wired `pre-commit` + `bd` Dolt sync, and filed rollout plan [2026-12-07-engineering-baseline-rollout.md](plans/2026-12-07-engineering-baseline-rollout.md).

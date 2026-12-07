@@ -13,7 +13,8 @@ _Last updated: 2026-12-07_
 ## Done recently
 
 - Verified ephemeral non-root Docker `R2` container CI across all four profiles (`python`, `go`, `rust`, `ts`) via `scripts/release_gate.py --all-profiles` (`30/30` envelopes each, `isolated_executor: true`, exact `git_revision` binding, zero host bind mounts) (`eng-release-docker-r2`).
-- Shipped release packager (`scripts/build_release.py`) and Forgejo Actions CI/release workflow (`.forgejo/workflows/ci-release.yml`) emitting the `factory-gate` wheel, 4 starter `.tar.gz` bundles, `release-manifest.json`, and `SHA256SUMS` (`eng-release-workflow`).
+- Shipped release packager (`scripts/build_release.py`) and CI/release workflows (`.github/workflows/ci-release.yml`, `.forgejo/workflows/ci-release.yml`) emitting the `factory-gate` wheel, 4 starter `.tar.gz` bundles, `release-manifest.json`, and `SHA256SUMS` (`eng-release-workflow`).
+- Prepared repository for public GitHub publication: switched `base.lock.json` to public HTTPS pinned at `ai-assisted-development@bae767e`, added `AI_ASSISTED_DEV_REPO` override support, added package license/URL metadata, and verified anonymous HTTPS rendering.
 - Verified cross-release upgrade drill from unpacked `v0.1.0` tarball to simulated `v0.1.1` upstream changes (`tests/test_release.py`), confirming `ADD` + `UPGRADE_SAFE` apply cleanly while preserving `LOCALLY_MODIFIED` template files and project scaffolds (`eng-release-upgrade-drill`).
 
 ## Blocked / waiting
